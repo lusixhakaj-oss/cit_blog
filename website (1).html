@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>TechLab University - Computer Laboratory</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background: #0a0e1a;
+    color: #e8eaf0;
+    min-height: 100vh;
+  }
+
+  /* NAV */
+  nav {
+    background: #0d1220;
+    border-bottom: 2px solid #1e90ff;
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo {
+    font-size: 20px;
+    font-weight: bold;
+    color: #1e90ff;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .logo span { color: #e8eaf0; }
+  nav a {
+    color: #a0aabf;
+    text-decoration: none;
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    letter-spacing: 1px;
+    margin-left: 28px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  nav a:hover { color: #1e90ff; }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #0d1220 0%, #0a1a35 50%, #091428 100%);
+    border-bottom: 1px solid #1a2a50;
+    padding: 80px 40px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; left: -80px; right: -80px; bottom: -80px;
+    background: radial-gradient(ellipse at 30% 50%, rgba(30,144,255,0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 30%, rgba(0,212,170,0.05) 0%, transparent 60%);
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(30,144,255,0.1);
+    border: 1px solid rgba(30,144,255,0.4);
+    color: #1e90ff;
+    padding: 6px 18px;
+    border-radius: 20px;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-size: 52px;
+    font-weight: normal;
+    color: #ffffff;
+    line-height: 1.15;
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .hero h1 em {
+    color: #1e90ff;
+    font-style: normal;
+    font-weight: bold;
+  }
+  .hero p {
+    font-size: 18px;
+    color: #7a8aaa;
+    max-width: 560px;
+    margin: 0 auto 36px;
+    line-height: 1.7;
+    position: relative;
+  }
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 48px;
+    position: relative;
+  }
+  .stat { text-align: center; }
+  .stat-num { font-size: 32px; color: #1e90ff; font-family: 'Courier New', monospace; font-weight: bold; }
+  .stat-label { font-size: 12px; color: #5a6a88; letter-spacing: 1px; text-transform: uppercase; margin-top: 4px; }
+
+  /* SECTIONS */
+  section { padding: 64px 40px; max-width: 1100px; margin: 0 auto; }
+  .section-tag {
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #1e90ff;
+    margin-bottom: 12px;
+  }
+  h2 {
+    font-size: 34px;
+    font-weight: normal;
+    color: #e8eaf0;
+    margin-bottom: 36px;
+    border-left: 3px solid #1e90ff;
+    padding-left: 16px;
+  }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+  .about-text { font-size: 16px; line-height: 1.9; color: #8a9ab8; }
+  .about-text p { margin-bottom: 16px; }
+  .about-visual {
+    background: linear-gradient(135deg, #0d1835, #091428);
+    border: 1px solid #1a2a50;
+    border-radius: 8px;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+  .network-icon {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 20px;
+  }
+  .about-visual p { color: #5a6a88; font-size: 14px; font-style: italic; }
+
+  /* SERVICES */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .service-card {
+    background: #0d1220;
+    border: 1px solid #1a2a50;
+    border-radius: 8px;
+    padding: 28px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .service-card:hover { border-color: #1e90ff; transform: translateY(-3px); }
+  .service-icon {
+    font-size: 28px;
+    margin-bottom: 14px;
+    display: block;
+  }
+  .service-card h3 { color: #c8d8f0; font-size: 17px; margin-bottom: 10px; font-weight: normal; }
+  .service-card p { color: #5a6a88; font-size: 14px; line-height: 1.7; }
+
+  /* NETWORK DESIGN */
+  .network-section { background: #080d18; border-top: 1px solid #1a2a50; border-bottom: 1px solid #1a2a50; }
+  .network-inner { max-width: 1100px; margin: 0 auto; padding: 64px 40px; }
+  .network-diagram {
+    background: #0d1220;
+    border: 1px solid #1a2a50;
+    border-radius: 8px;
+    padding: 40px;
+    margin-bottom: 32px;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    color: #6a8aaa;
+    text-align: center;
+  }
+  .diagram-row { margin: 8px 0; }
+  .diagram-device { color: #1e90ff; font-weight: bold; }
+  .diagram-subnet { color: #00d4aa; }
+  .ip-table { width: 100%; border-collapse: collapse; font-family: 'Courier New', monospace; font-size: 13px; }
+  .ip-table th { background: #1a2a50; color: #1e90ff; padding: 10px 14px; text-align: left; letter-spacing: 1px; }
+  .ip-table td { padding: 10px 14px; border-bottom: 1px solid #111928; color: #8a9ab8; }
+  .ip-table tr:hover td { background: #0d1830; }
+
+  /* CONTACT */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+  .contact-info h3 { color: #c8d8f0; font-weight: normal; font-size: 20px; margin-bottom: 20px; }
+  .contact-item { display: flex; gap: 12px; margin-bottom: 20px; align-items: flex-start; }
+  .contact-icon { color: #1e90ff; font-size: 18px; margin-top: 2px; }
+  .contact-text { color: #8a9ab8; font-size: 15px; line-height: 1.6; }
+  .contact-text strong { color: #c8d8f0; display: block; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 3px; }
+  .network-info { background: #0d1220; border: 1px solid #1a2a50; border-radius: 8px; padding: 28px; }
+  .network-info h3 { color: #1e90ff; font-family: 'Courier New', monospace; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 18px; }
+  .net-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #111928; font-family: 'Courier New', monospace; font-size: 13px; }
+  .net-row:last-child { border-bottom: none; }
+  .net-key { color: #5a6a88; }
+  .net-val { color: #00d4aa; }
+
+  /* FOOTER */
+  footer {
+    background: #060a14;
+    border-top: 2px solid #1a2a50;
+    padding: 32px 40px;
+    text-align: center;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    color: #3a4a68;
+    letter-spacing: 1px;
+  }
+  footer span { color: #1e90ff; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Tech<span>Lab</span> University</div>
+  <div>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#network">Network</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="home">
+  <div class="hero-badge">&#9632; Computer Laboratory &amp; Network Operations</div>
+  <h1>Welcome to<br><em>TechLab</em> University</h1>
+  <p>A modern computer laboratory providing high-speed networking, research computing, and technical education to students and faculty.</p>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">48</div>
+      <div class="stat-label">Workstations</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">3</div>
+      <div class="stat-label">Subnets</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">1Gbps</div>
+      <div class="stat-label">Internal Speed</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">24/7</div>
+      <div class="stat-label">Server Uptime</div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-tag">// About Us</div>
+  <h2>Who We Are</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>TechLab University is a dedicated computer science laboratory serving the Faculty of Information Technology. We provide students with hands-on experience in networking, programming, and system administration.</p>
+      <p>Our facility is equipped with modern workstations, managed switches, and a centralized server infrastructure. Every student benefits from reliable connectivity, locally hosted academic resources, and a domain-based internal network.</p>
+      <p>The lab is maintained by experienced IT staff and is open to all enrolled students. We are committed to providing a productive, secure, and well-organized digital environment.</p>
+    </div>
+    <div class="about-visual">
+      <!-- Simple SVG network diagram as a logo -->
+      <svg class="network-icon" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+        <!-- Router at top -->
+        <circle cx="60" cy="20" r="10" fill="none" stroke="#1e90ff" stroke-width="2"/>
+        <text x="60" y="24" text-anchor="middle" fill="#1e90ff" font-size="8">R</text>
+        <!-- Switch in middle -->
+        <rect x="45" y="52" width="30" height="14" rx="2" fill="none" stroke="#00d4aa" stroke-width="2"/>
+        <text x="60" y="62" text-anchor="middle" fill="#00d4aa" font-size="8">SW</text>
+        <!-- Devices at bottom -->
+        <rect x="8" y="88" width="18" height="12" rx="2" fill="none" stroke="#8a9ab8" stroke-width="1.5"/>
+        <rect x="33" y="88" width="18" height="12" rx="2" fill="none" stroke="#8a9ab8" stroke-width="1.5"/>
+        <rect x="58" y="88" width="18" height="12" rx="2" fill="none" stroke="#8a9ab8" stroke-width="1.5"/>
+        <rect x="83" y="88" width="18" height="12" rx="2" fill="none" stroke="#1e90ff" stroke-width="1.5"/>
+        <!-- Lines -->
+        <line x1="60" y1="30" x2="60" y2="52" stroke="#1e90ff" stroke-width="1.5" stroke-dasharray="4,2"/>
+        <line x1="60" y1="66" x2="17" y2="88" stroke="#4a6a90" stroke-width="1" stroke-dasharray="3,2"/>
+        <line x1="60" y1="66" x2="42" y2="88" stroke="#4a6a90" stroke-width="1" stroke-dasharray="3,2"/>
+        <line x1="60" y1="66" x2="67" y2="88" stroke="#4a6a90" stroke-width="1" stroke-dasharray="3,2"/>
+        <line x1="60" y1="66" x2="92" y2="88" stroke="#1e90ff" stroke-width="1.5" stroke-dasharray="3,2"/>
+        <text x="92" y="107" text-anchor="middle" fill="#1e90ff" font-size="7">SRV</text>
+      </svg>
+      <p>Internal network topology<br>serving 3 departments</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" style="background:#080c16; padding-top:64px; padding-bottom:64px; max-width:100%;">
+  <div style="max-width:1100px; margin:0 auto; padding:0 40px;">
+    <div class="section-tag">// Services</div>
+    <h2>What We Offer</h2>
+    <div class="services-grid">
+      <div class="service-card">
+        <span class="service-icon">&#128421;</span>
+        <h3>Wired Workstations</h3>
+        <p>48 high-performance PCs connected via managed switches, statically and dynamically addressed across three subnets.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">&#127760;</span>
+        <h3>Internal Web Hosting</h3>
+        <p>HTTP server hosting departmental resources, course materials, and this website — accessible by domain name from any lab PC.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">&#128279;</span>
+        <h3>DNS Resolution</h3>
+        <p>Local DNS server maps domain names like <code>www.techlab.local</code> to internal IP addresses without external internet dependency.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">&#9881;</span>
+        <h3>DHCP Addressing</h3>
+        <p>Automatic IP assignment for student PCs and laptops. Admin and server devices use static addresses for reliability.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">&#128274;</span>
+        <h3>Network Management</h3>
+        <p>Segmented subnets for Admin, Students, and Server departments, routed through a centrally managed Cisco router.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">&#128187;</span>
+        <h3>Technical Support</h3>
+        <p>On-site IT staff available during lab hours to assist with connectivity issues, configuration problems, and equipment use.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NETWORK DESIGN -->
+<div class="network-section" id="network">
+  <div class="network-inner">
+    <div class="section-tag">// Network Design</div>
+    <h2>Our Network Architecture</h2>
+
+    <div class="network-diagram">
+      <div class="diagram-row"><span class="diagram-device">[ ROUTER ]</span> &nbsp; 192.168.10.1 / 192.168.20.1 / 192.168.30.1</div>
+      <div class="diagram-row">|</div>
+      <div class="diagram-row"><span class="diagram-device">[ CORE SWITCH ]</span></div>
+      <div class="diagram-row">/&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\</div>
+      <div class="diagram-row">
+        <span class="diagram-subnet">Admin LAN</span>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        <span class="diagram-subnet">Student LAN</span>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        <span class="diagram-subnet">Server LAN</span>
+      </div>
+      <div class="diagram-row">192.168.10.0/24 &nbsp;&nbsp; 192.168.20.0/24 &nbsp;&nbsp; 192.168.30.0/24</div>
+      <div class="diagram-row">[PC1][PC2] &nbsp;&nbsp;&nbsp;&nbsp; [PC3..PC8] &nbsp;&nbsp;&nbsp;&nbsp; [DNS+HTTP Server]</div>
+    </div>
+
+    <table class="ip-table">
+      <thead>
+        <tr>
+          <th>Device</th>
+          <th>IP Address</th>
+          <th>Subnet Mask</th>
+          <th>Default Gateway</th>
+          <th>DNS Server</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Router (Gi0/0)</td><td>192.168.10.1</td><td>255.255.255.0</td><td>—</td><td>—</td></tr>
+        <tr><td>Router (Gi0/1)</td><td>192.168.20.1</td><td>255.255.255.0</td><td>—</td><td>—</td></tr>
+        <tr><td>Router (Gi0/2)</td><td>192.168.30.1</td><td>255.255.255.0</td><td>—</td><td>—</td></tr>
+        <tr><td>DNS / HTTP Server</td><td>192.168.30.10</td><td>255.255.255.0</td><td>192.168.30.1</td><td>192.168.30.10</td></tr>
+        <tr><td>Admin PC 1</td><td>192.168.10.10</td><td>255.255.255.0</td><td>192.168.10.1</td><td>192.168.30.10</td></tr>
+        <tr><td>Admin PC 2</td><td>192.168.10.11</td><td>255.255.255.0</td><td>192.168.10.1</td><td>192.168.30.10</td></tr>
+        <tr><td>Student PC 1–6</td><td>DHCP (192.168.20.x)</td><td>255.255.255.0</td><td>192.168.20.1</td><td>192.168.30.10</td></tr>
+        <tr><td>Core Switch</td><td>192.168.10.2</td><td>255.255.255.0</td><td>192.168.10.1</td><td>—</td></tr>
+      </tbody>
+    </table>
+
+    <p style="margin-top:20px; color:#4a5a78; font-family:'Courier New',monospace; font-size:13px;">
+      DNS Domain: <span style="color:#00d4aa;">www.techlab.local</span> &rarr; <span style="color:#1e90ff;">192.168.30.10</span>
+    </p>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-tag">// Contact</div>
+  <h2>Get In Touch</h2>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h3>TechLab University &mdash; IT Department</h3>
+      <div class="contact-item">
+        <span class="contact-icon">&#128205;</span>
+        <div class="contact-text">
+          <strong>Location</strong>
+          Building C, Room 204, Faculty of Information Technology
+        </div>
+      </div>
+      <div class="contact-item">
+        <span class="contact-icon">&#128336;</span>
+        <div class="contact-text">
+          <strong>Lab Hours</strong>
+          Monday &ndash; Friday: 08:00 &ndash; 20:00<br>
+          Saturday: 09:00 &ndash; 14:00
+        </div>
+      </div>
+      <div class="contact-item">
+        <span class="contact-icon">&#128231;</span>
+        <div class="contact-text">
+          <strong>Email</strong>
+          itlab@techlab.local
+        </div>
+      </div>
+      <div class="contact-item">
+        <span class="contact-icon">&#128222;</span>
+        <div class="contact-text">
+          <strong>Internal Extension</strong>
+          Ext. 2040
+        </div>
+      </div>
+    </div>
+    <div class="network-info">
+      <h3>&#9679; Network Status</h3>
+      <div class="net-row"><span class="net-key">Domain Name</span><span class="net-val">www.techlab.local</span></div>
+      <div class="net-row"><span class="net-key">HTTP Server IP</span><span class="net-val">192.168.30.10</span></div>
+      <div class="net-row"><span class="net-key">DNS Server IP</span><span class="net-val">192.168.30.10</span></div>
+      <div class="net-row"><span class="net-key">DHCP Pool</span><span class="net-val">192.168.20.100–200</span></div>
+      <div class="net-row"><span class="net-key">HTTP Status</span><span class="net-val" style="color:#00c875;">&#9632; ONLINE</span></div>
+      <div class="net-row"><span class="net-key">DNS Status</span><span class="net-val" style="color:#00c875;">&#9632; ONLINE</span></div>
+      <div class="net-row"><span class="net-key">DHCP Status</span><span class="net-val" style="color:#00c875;">&#9632; ONLINE</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  &copy; 2026 &nbsp;<span>TechLab University</span> &mdash; Computer Laboratory &nbsp;|&nbsp;
+  Hosted on internal server at <span>192.168.30.10</span> &nbsp;|&nbsp;
+  Domain: <span>www.techlab.local</span>
+</footer>
+
+</body>
+</html>
